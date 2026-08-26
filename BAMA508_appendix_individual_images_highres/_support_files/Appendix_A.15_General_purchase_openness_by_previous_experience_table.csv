@@ -1,6 +1,0 @@
-Experience group,Outcome,n,Percent,Chi-square,df,p,Minimum expected count
-Experienced,Not open,3,15.0,,,,
-Experienced,Open,17,85.0,,,,
-Inexperienced,Not open,8,30.76923076923077,,,,
-Inexperienced,Open,18,69.23076923076923,,,,
-Chi-square test,Overall association,46,,0.79983016983017,1.0,0.37114415079920315,4.782608695652174
