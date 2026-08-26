@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-f6ad6a635911d4518f94432374315e8c"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Pet-food formulation", "type": "nominal"}, {"field": "Percent", "format": ".2f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of pet-owner subgroup", "type": "quantitative"}, "y": {"field": "Pet-food formulation", "sort": ["Primary ingredient is insect protein", "As a secondary ingredient, blended with a traditional protein (e.g., primarily chicken with some insect protein)", "I would be equally willing to buy both", "I would not be willing to buy either"], "title": null, "type": "nominal"}}, "height": 180, "title": {"text": "Appendix A.12: Preferred insect-protein pet-food formulation", "anchor": "start", "fontSize": 16, "subtitle": ["Q28: \"Would you be more willing to buy pet food where insect protein is the main ingredient, or where", "it's blended with a traditional protein like chicken?\"", "Responses: \"Primary ingredient is insect protein\" | \"As a secondary ingredient, blended with a", "traditional protein (e.g., primarily chicken with some insect protein)\" | \"I would be equally willing to", "buy both\" | \"I would not be willing to buy either\"", "Conditional logic: Displayed only if Q26 = \"Yes\" (respondent owns a dog or cat).", "Analysis/test: Frequency table reporting counts and percentages for different pet-food formulation", "preferences.Horizontal bar chart of the percentages."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-f6ad6a635911d4518f94432374315e8c": [{"Pet-food formulation": "Primary ingredient is insect protein", "n": 4, "Percent": 16.666666666666668}, {"Pet-food formulation": "As a secondary ingredient, blended with a traditional protein (e.g., primarily chicken with some insect protein)", "n": 7, "Percent": 29.166666666666668}, {"Pet-food formulation": "I would be equally willing to buy both", "n": 10, "Percent": 41.666666666666664}, {"Pet-food formulation": "I would not be willing to buy either", "n": 3, "Percent": 12.5}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

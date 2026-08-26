@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-dd3a255827a132b1cae2031cb4553be7"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Barrier", "type": "nominal"}, {"field": "Pearson r", "format": ".2f", "type": "quantitative"}], "x": {"field": "Pearson r", "scale": {"domain": [-1, 1]}, "title": "Pearson r", "type": "quantitative"}, "y": {"field": "Barrier", "sort": "-x", "title": null, "type": "nominal"}}, "height": 180, "title": {"text": "Appendix A.17: Prior-experience rating and current barriers", "anchor": "start", "fontSize": 16, "subtitle": ["Q14: \"Overall, how was that experience?\"", "Responses: \"Very negative\" | \"Somewhat negative\" | \"Neutral\" | \"Somewhat positive\" | \"Very positive\"", "Q16: \"The idea of eating insects disgusts me.\"", "Q17: \"I don't think I will like the texture or taste of insect-based protein.\"", "Q18: \"I would be concerned about food safety.\"", "Q19: \"I expect it would be too expensive or hard to find.\"", "Q20: \"I would feel uncomfortable eating it in front of others.\"", "Responses for Q16\u2013Q20: \"Strongly disagree\" | \"Somewhat disagree\" | \"Neither agree nor disagree\" |", "\"Somewhat agree\" | \"Strongly agree\"", "Conditional logic: Only includes respondents with prior experience.", "Encoding/transformation: Q14 was encoded from 1 = \"Very negative\" to 5 = \"Very positive\". Each barrier", "item (from Q16-20) was encoded from 1 = \"Strongly disagree\" to 5 = \"Strongly agree\".", "Analysis/test: Series of Pearson correlations. The table reports n, Pearson r, and p value."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-dd3a255827a132b1cae2031cb4553be7": [{"Barrier": "Food-safety concern", "n": 20, "Pearson r": -0.5988864813459056, "p": 0.005268440151910206}, {"Barrier": "Taste/texture concern", "n": 20, "Pearson r": -0.5705740489068596, "p": 0.008610517644053042}, {"Barrier": "Disgust", "n": 20, "Pearson r": -0.5330566112516616, "p": 0.015515317401626035}, {"Barrier": "Social discomfort", "n": 20, "Pearson r": -0.508359811096371, "p": 0.022097551956627756}, {"Barrier": "Cost/access concern", "n": 20, "Pearson r": -0.35577476718730916, "p": 0.12368166527620296}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

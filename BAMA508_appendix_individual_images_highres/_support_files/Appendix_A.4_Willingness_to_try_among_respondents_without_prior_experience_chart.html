@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-b460dc88e11fb392cf663fd9ad70eb5e"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Willingness", "type": "nominal"}, {"field": "Percent", "format": ".2f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of conditional Q12 subgroup", "type": "quantitative"}, "y": {"field": "Willingness", "sort": ["Definitely would not", "Probably would not", "Undecided", "Probably would", "Definitely would"], "title": null, "type": "nominal"}}, "height": 180, "title": {"text": "Appendix A.4: Willingness to try among respondents without prior experience", "anchor": "start", "fontSize": 16, "subtitle": ["Q12: \"How willing would you be to try a food product containing insect protein?\"", "Responses: \"Definitely would not\" | \"Probably would not\" | \"Undecided\" | \"Probably would\" | \"Definitely", "would\"", "Conditional logic: Displayed only if Q11 = \"No\" or \"Not sure\".", "Analysis/test: Frequency table reporting counts and percentages for the five response options. Horizontal", "bar chart of the percentages."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-b460dc88e11fb392cf663fd9ad70eb5e": [{"Willingness": "Definitely would not", "n": 7, "Percent": 26.923076923076923}, {"Willingness": "Probably would not", "n": 7, "Percent": 26.923076923076923}, {"Willingness": "Undecided", "n": 3, "Percent": 11.538461538461538}, {"Willingness": "Probably would", "n": 7, "Percent": 26.923076923076923}, {"Willingness": "Definitely would", "n": 2, "Percent": 7.6923076923076925}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

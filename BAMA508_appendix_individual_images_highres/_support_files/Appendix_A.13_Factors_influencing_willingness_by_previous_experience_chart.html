@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-fdf69d6cd5140cff0db0e48e8f796b00"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "Experience group", "title": null, "type": "nominal"}, "tooltip": [{"field": "Influencing factor", "type": "nominal"}, {"field": "Experience group", "type": "nominal"}, {"field": "Mean", "format": ".2f", "type": "quantitative"}], "x": {"field": "Mean", "scale": {"domain": [0, 4]}, "title": "Mean influence (1 = Not at all, 4 = Quite a lot)", "type": "quantitative"}, "y": {"field": "Influencing factor", "title": null, "type": "nominal"}, "yOffset": {"field": "Experience group", "type": "nominal"}}, "height": 270, "title": {"text": "Appendix A.13: Factors influencing willingness by previous experience", "anchor": "start", "fontSize": 16, "subtitle": ["Q11: \"Have you tried insect-based protein products in the past?\"", "Responses: \"No\" | \"Not sure\" | \"Yes\" | \"I regularly purchase or consume insect-based protein products\"", "Q20 matrix: \"How much would each of the following increase your willingness to purchase an insect-based", "protein product?\"", "Responses: \"Not at all\" | \"A little\" | \"Somewhat\" | \"Quite a lot\"", "Encoding/transformation: Q11 was recoded into two groups: Experienced = \"Yes\" or \"I regularly purchase or", "consume insect-based protein products\"; Inexperienced = \"No\" or \"Not sure\". Q20 responses were encoded", "from 1 = \"Not at all\" to 4 = \"Quite a lot\".", "Analysis/test: Series of independent-samples t-tests. For each Q20 factor, the mean rating of experienced", "respondents was compared with the mean rating of inexperienced respondents. The table reports group n,", "mean, SD, t statistic, degrees of freedom, and p value."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-fdf69d6cd5140cff0db0e48e8f796b00": [{"Influencing factor": "Curiosity / trying something new", "Experience group": "Experienced", "Mean": 2.8}, {"Influencing factor": "Curiosity / trying something new", "Experience group": "Inexperienced", "Mean": 2.4615384615384617}, {"Influencing factor": "Higher protein content", "Experience group": "Experienced", "Mean": 2.45}, {"Influencing factor": "Higher protein content", "Experience group": "Inexperienced", "Mean": 2.3846153846153846}, {"Influencing factor": "Lower price", "Experience group": "Experienced", "Mean": 2.3}, {"Influencing factor": "Lower price", "Experience group": "Inexperienced", "Mean": 2.5}, {"Influencing factor": "Higher vitamin/mineral content", "Experience group": "Experienced", "Mean": 2.45}, {"Influencing factor": "Higher vitamin/mineral content", "Experience group": "Inexperienced", "Mean": 2.423076923076923}, {"Influencing factor": "Higher fibre content", "Experience group": "Experienced", "Mean": 2.45}, {"Influencing factor": "Higher fibre content", "Experience group": "Inexperienced", "Mean": 2.3076923076923075}, {"Influencing factor": "Animal welfare/environmental impact", "Experience group": "Experienced", "Mean": 2.2}, {"Influencing factor": "Animal welfare/environmental impact", "Experience group": "Inexperienced", "Mean": 2.3846153846153846}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

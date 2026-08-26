@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-f2435b47cf81747b8b2942165aaee826"}, "facet": {"row": {"field": "Variable", "title": null, "type": "nominal"}}, "spec": {"mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Variable", "type": "nominal"}, {"field": "Category", "type": "nominal"}, {"field": "n", "type": "quantitative"}, {"field": "Percent", "format": ".1f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of valid respondents", "type": "quantitative"}, "y": {"field": "Category", "sort": "-x", "title": null, "type": "nominal"}}, "height": 130, "width": 560}, "resolve": {"scale": {"y": "independent"}}, "title": {"text": "Appendix A.22: Age, education, and gender composition", "anchor": "start", "fontSize": 16, "subtitle": ["Q29: \"What is your age group?\"", "Responses: Administered age-group categories as shown in the dataset export", "Q30: \"What is your gender?\"", "Responses: Administered gender categories as shown in the dataset export", "Q31: \"What is the highest level of education you have completed or are currently pursuing?\"", "Responses: Administered education categories as shown in the dataset export", "Analysis/test: Frequency tables for each of age, gender, and educationEach table uses counts and", "percentages, and the chart displays faceted horizontal bar charts of the percentages."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-f2435b47cf81747b8b2942165aaee826": [{"Variable": "Age", "Category": "18\u201324", "n": 42, "Percent": 89.36170212765957}, {"Variable": "Age", "Category": "25\u201334", "n": 4, "Percent": 8.51063829787234}, {"Variable": "Age", "Category": "55\u201364", "n": 1, "Percent": 2.127659574468085}, {"Variable": "Education", "Category": "Bachelor's degree", "n": 22, "Percent": 46.808510638297875}, {"Variable": "Education", "Category": "Graduate or professional degree", "n": 21, "Percent": 44.680851063829785}, {"Variable": "Education", "Category": "Some post-secondary", "n": 3, "Percent": 6.382978723404255}, {"Variable": "Education", "Category": "High school or less", "n": 1, "Percent": 2.127659574468085}, {"Variable": "Gender", "Category": "Woman", "n": 30, "Percent": 63.829787234042556}, {"Variable": "Gender", "Category": "Man", "n": 16, "Percent": 34.04255319148936}, {"Variable": "Gender", "Category": "Prefer not to say", "n": 1, "Percent": 2.127659574468085}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

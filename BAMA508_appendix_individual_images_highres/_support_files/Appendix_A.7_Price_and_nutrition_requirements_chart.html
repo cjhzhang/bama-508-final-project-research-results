@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "vconcat": [{"data": {"name": "data-dabb79abb50cdf8f983647f3253f6cf4"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Response", "type": "nominal"}, {"field": "Percent", "format": ".2f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of valid respondents", "type": "quantitative"}, "y": {"field": "Response", "sort": ["I would be willing to pay more for it", "About the same price", "Somewhat cheaper (around 25% less)", "Much cheaper (around 50% less)", "No price would make me consider it"], "title": null, "type": "nominal"}}, "height": 180, "title": "Price requirement", "width": 580}, {"data": {"name": "data-5365c1b0af583782da0b50fcedb35c2a"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Response", "type": "nominal"}, {"field": "Percent", "format": ".2f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of valid respondents", "type": "quantitative"}, "y": {"field": "Response", "sort": ["The same", "Somewhat better ( ~15% more)", "Much better( ~50% more)", "Twice as good", "Nothing would persuade me"], "title": null, "type": "nominal"}}, "height": 180, "title": "Nutrition requirement", "width": 580}], "resolve": {"scale": {"y": "independent"}}, "title": {"text": "Appendix A.7: Price and nutrition requirements", "anchor": "start", "fontSize": 16, "subtitle": ["Q22: \"What price would an insect-protein product need to be, compared with your usual product, before you", "would seriously consider buying it?\"", "Responses: \"I would be willing to pay more for it\" | \"About the same price\" | \"Somewhat cheaper (around", "25% less)\" | \"Much cheaper (around 50% less)\" | \"No price would make me consider it\"", "Q23: \"How much better would the protein content or protein-to-calorie ratio need to be, compared with", "your usual product, before you would seriously consider buying it?\"", "Responses: \"The same\" | \"Somewhat better ( ~15% more)\" | \"Much better( ~50% more)\" | \"Twice as good\" |", "\"Nothing would persuade me\"", "Analysis/test: Frequency tables for each question, including counts and percentages.Horizontal bar charts", "for each question."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-dabb79abb50cdf8f983647f3253f6cf4": [{"Requirement": "Price", "Response": "I would be willing to pay more for it", "n": 3, "Percent": 6.382978723404255}, {"Requirement": "Price", "Response": "About the same price", "n": 8, "Percent": 17.02127659574468}, {"Requirement": "Price", "Response": "Somewhat cheaper (around 25% less)", "n": 14, "Percent": 29.78723404255319}, {"Requirement": "Price", "Response": "Much cheaper (around 50% less)", "n": 14, "Percent": 29.78723404255319}, {"Requirement": "Price", "Response": "No price would make me consider it", "n": 8, "Percent": 17.02127659574468}], "data-5365c1b0af583782da0b50fcedb35c2a": [{"Requirement": "Nutrition", "Response": "The same", "n": 7, "Percent": 14.893617021276595}, {"Requirement": "Nutrition", "Response": "Somewhat better ( ~15% more)", "n": 12, "Percent": 25.53191489361702}, {"Requirement": "Nutrition", "Response": "Much better( ~50% more)", "n": 14, "Percent": 29.78723404255319}, {"Requirement": "Nutrition", "Response": "Twice as good", "n": 5, "Percent": 10.638297872340425}, {"Requirement": "Nutrition", "Response": "Nothing would persuade me", "n": 9, "Percent": 19.148936170212767}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

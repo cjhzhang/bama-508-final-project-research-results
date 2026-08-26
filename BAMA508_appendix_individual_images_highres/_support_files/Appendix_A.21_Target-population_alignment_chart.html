@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-9862d66d777ea29037864c93d8770b21"}, "mark": {"type": "bar"}, "encoding": {"tooltip": [{"field": "Target-population status", "type": "nominal"}, {"field": "Percent", "format": ".2f", "type": "quantitative"}], "x": {"field": "Percent", "scale": {"domain": [0, 100]}, "title": "Percent of valid sample", "type": "quantitative"}, "y": {"field": "Target-population status", "sort": ["Meets both target criteria", "Does not meet both target criteria"], "title": null, "type": "nominal"}}, "height": 180, "title": {"text": "Appendix A.21: Target-population alignment", "anchor": "start", "fontSize": 16, "subtitle": ["Q3: \"Do you currently live in the Metro Vancouver area?\"", "Responses: \"Yes\" | \"No\"", "Q4: \"Which of the following best describes your role in grocery shopping for your household?\"", "Responses: \"I am primarily responsible for grocery shopping for myself/my household\" | \"I share the", "responsibility with other members of my household\"", "Encoding/transformation: Respondents were classified as meeting the target population if Q3 = \"Yes\" and", "Q4 indicated either primary or shared grocery-shopping responsibility. All other valid respondents were", "classified as not meeting both target criteria.", "Analysis/test: Target-population alignment summary reporting counts and percentages for respondents who", "do and do not meet both target criteria, plus a horizontal bar chart of the percentages."], "subtitleColor": "#444444", "subtitleFontSize": 10, "subtitleFontWeight": "normal", "subtitleLineHeight": 14, "subtitlePadding": 8}, "width": 650, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-9862d66d777ea29037864c93d8770b21": [{"Target-population status": "Meets both target criteria", "n": 29, "Percent": 61.702127659574465}, {"Target-population status": "Does not meet both target criteria", "n": 18, "Percent": 38.297872340425535}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
