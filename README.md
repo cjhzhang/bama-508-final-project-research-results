@@ -1,7 +1,11 @@
 # BAMA 508 — Insect-Protein Market Research Results
 
-This page displays the quantitative appendix outputs used in the research report.
+Author: Cathy Jinghan Zhang
+
+This page displays the appendix outputs used in the research report.
 The outputs below are generated directly by the same analysis script used to create the appendices.
+
+The code used to generate these outputs can be found [here.](https://github.com/cjhzhang/bama-508-final-project-research-results)
 
 **Valid analysis sample:** n = 47
 
